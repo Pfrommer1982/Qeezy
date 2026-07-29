@@ -29,13 +29,14 @@ Directe afhankelijkheden tussen modules worden zoveel mogelijk voorkomen.
                         │
         ┌───────────────┼────────────────┐
         ▼               ▼                ▼
- Authentication   Business Logic     AI Gateway
-        │               │                │
-        ▼               ▼                ▼
- Database      Calculation Engine   Vision Provider
-        │               │                │
-        ▼               ▼                ▼
- Storage        PDF Generator      LLM Provider
+
+Authentication Business Logic AI Gateway
+│ │ │
+▼ ▼ ▼
+Database Calculation Engine Vision Provider
+│ │ │
+▼ ▼ ▼
+Storage PDF Generator LLM Provider
 
 ---
 

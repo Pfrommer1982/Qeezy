@@ -1,42 +1,58 @@
 # Qeezy
 
-## Mission
+Slimme software waarmee vakbedrijven sneller, eenvoudiger en betrouwbaarder calculaties en offertes kunnen maken.
 
-Qeezy ontwikkelt slimme software waarmee vakbedrijven sneller, eenvoudiger en betrouwbaarder calculaties en offertes kunnen maken.
+## Project Status
 
-Door gebruik te maken van AI, beeldherkenning en slimme automatisering besparen bedrijven tijd, verminderen zij fouten en kunnen zij klanten sneller voorzien van een professionele offerte.
+**Sprint 1.5 — Hardening** (complete)
 
-Onze software ondersteunt de vakman, maar neemt nooit de controle over. De gebruiker houdt altijd de regie over de uiteindelijke calculatie en offerte.
+## Tech Stack
 
----
+- Nuxt 4 + TypeScript (strict)
+- Tailwind CSS
+- `@nuxtjs/i18n` (Dutch default, English scaffold)
+- Vitest + Playwright
+- PWA via `@vite-pwa/nuxt`
+- GitHub Actions CI
 
-## Vision
+See [TECH_STACK.md](./TECH_STACK.md) for the full stack.
 
-Wij geloven dat een offerte geen uren werk hoeft te kosten.
+## Architecture
 
-Door AI te combineren met praktijkkennis willen wij het complete offerteproces digitaliseren, zodat vakbedrijven zich kunnen richten op waar zij goed in zijn: hun vak.
+Qeezy follows a layered architecture:
 
-Onze ambitie is om uit te groeien tot hét AI-platform voor calculaties binnen de vakbranche.
+```
+Presentation → Feature → Service → Lib (Adapter) → Infrastructure
+```
 
----
+See [PROJECT_MEMORY.md](./PROJECT_MEMORY.md) and [docs/adr/001-frontend-structure.md](./docs/adr/001-frontend-structure.md).
 
-## Core Principles
+## Setup
 
-- AI ondersteunt de gebruiker, niet andersom.
-- De gebruiker houdt altijd de eindcontrole.
-- Betrouwbaarheid gaat boven snelheid.
-- Gebruiksgemak staat altijd voorop.
-- Elke functie moet aantoonbaar tijd besparen.
-- Software moet professioneel, schaalbaar en onderhoudbaar zijn.
+Requires **Node.js 22+** (see `.nvmrc`).
 
----
+```bash
+cp .env.example .env
+pnpm install
+pnpm dev
+```
 
-## Long Term Goal
+## Scripts
 
-Qeezy wordt het meest gebruikte AI-platform voor calculatie, inspectie en offertebeheer binnen de vakbranche.
+| Command         | Description                |
+| --------------- | -------------------------- |
+| `pnpm dev`      | Start development server   |
+| `pnpm build`    | Production build           |
+| `pnpm preview`  | Preview production build   |
+| `pnpm lint`     | Run ESLint                 |
+| `pnpm format`   | Format with Prettier       |
+| `pnpm test`     | Run unit tests (Vitest)    |
+| `pnpm test:e2e` | Run E2E tests (Playwright) |
 
----
+## Documentation
 
-## Version
-
-Project Status: Foundation (Sprint 0)
+- [SYSTEM_ARCHITECTURE.md](./SYSTEM_ARCHITECTURE.md)
+- [DOMAIN_MODEL.md](./DOMAIN_MODEL.md)
+- [PROJECT_PRINCIPLES.md](./PROJECT_PRINCIPLES.md)
+- [PROJECT_MEMORY.md](./PROJECT_MEMORY.md)
+- [docs/conventions/naming.md](./docs/conventions/naming.md)
