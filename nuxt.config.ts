@@ -85,4 +85,19 @@ export default defineNuxtConfig({
       },
     },
   },
+
+  runtimeConfig: {
+    trustProxy: process.env.TRUST_PROXY === 'true',
+    supabaseUrl: process.env.SUPABASE_URL ?? '',
+    supabaseAnonKey: process.env.SUPABASE_ANON_KEY ?? '',
+    supabasePublishableKey: process.env.SUPABASE_PUBLISHABLE_KEY ?? '',
+    supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.SUPABASE_SECRET_KEY ?? '',
+    supabaseStorageBucket: process.env.SUPABASE_STORAGE_BUCKET ?? 'inspection-attachments',
+    public: {
+      supabaseUrl: process.env.NUXT_PUBLIC_SUPABASE_URL ?? '',
+      supabaseAnonKey: process.env.NUXT_PUBLIC_SUPABASE_ANON_KEY ?? '',
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
+      resetPasswordPath: '/reset-password',
+    },
+  },
 })

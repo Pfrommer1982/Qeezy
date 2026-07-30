@@ -4,6 +4,7 @@ Wrappers and adapters around external systems. Each subdirectory maps to one int
 
 | Directory  | Purpose                       | Sprint |
 | ---------- | ----------------------------- | ------ |
+| `db/`      | Prisma client factory + singleton ( `@prisma/adapter-pg` ) | 2      |
 | `vision/`  | Image analysis / vision APIs  | 2+     |
 | `ocr/`     | Optical character recognition | 2+     |
 | `pdf/`     | PDF generation and parsing    | 2+     |

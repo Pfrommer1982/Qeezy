@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test'
+import { mockAuthenticatedSession } from './helpers/auth'
 
 test.describe('Responsive navigation', () => {
   test('mobile nav toggle opens and closes', async ({ page }) => {
+    await mockAuthenticatedSession(page)
     await page.setViewportSize({ width: 375, height: 812 })
     await page.goto('/dashboard')
 
@@ -17,6 +19,7 @@ test.describe('Responsive navigation', () => {
   })
 
   test('desktop shows sidebar navigation', async ({ page }) => {
+    await mockAuthenticatedSession(page)
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.goto('/dashboard')
 

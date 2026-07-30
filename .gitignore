@@ -27,3 +27,5 @@ logs
 test-results
 playwright-report
 coverage
+
+/app/generated/prisma

@@ -8,7 +8,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: 'list',
   use: {
-    baseURL: process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:3000',
+    baseURL: process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:3002',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },
@@ -26,8 +26,12 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'pnpm preview',
-    url: 'http://localhost:3000',
+    command: 'pnpm preview --port 3002',
+    url: 'http://localhost:3002',
+    env: {
+      ...process.env,
+      E2E_AUTH_MOCK: 'true',
+    },
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },

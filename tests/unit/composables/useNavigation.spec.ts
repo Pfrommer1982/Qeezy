@@ -16,6 +16,9 @@ mockNuxtImport('useI18n', () => {
     t: (key: string) => {
       const labels: Record<string, string> = {
         'nav.dashboard': 'Dashboard',
+        'nav.customers': 'Klanten',
+        'nav.projects': 'Projecten',
+        'nav.companySettings': 'Bedrijfsinstellingen',
       }
       return labels[key] ?? key
     },
@@ -60,6 +63,21 @@ describe('useNavigation', () => {
         label: 'Dashboard',
         path: '/dashboard',
         icon: 'LayoutDashboard',
+      },
+      {
+        label: 'Klanten',
+        path: '/customers',
+        icon: 'Users',
+      },
+      {
+        label: 'Projecten',
+        path: '/projects',
+        icon: 'FolderKanban',
+      },
+      {
+        label: 'Bedrijfsinstellingen',
+        path: '/settings/company',
+        icon: 'Building2',
       },
     ])
   })

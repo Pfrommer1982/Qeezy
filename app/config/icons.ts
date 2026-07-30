@@ -1,5 +1,15 @@
 import type { Component } from 'vue'
-import { AlertCircle, FileQuestion, LayoutDashboard, LogIn, Menu, X } from '@lucide/vue'
+import {
+  AlertCircle,
+  Building2,
+  FileQuestion,
+  FolderKanban,
+  LayoutDashboard,
+  LogIn,
+  Menu,
+  Users,
+  X,
+} from '@lucide/vue'
 import type { NavigationIconName } from '~/config/navigation'
 
 export const iconRegistry: Record<
@@ -7,6 +17,9 @@ export const iconRegistry: Record<
   Component
 > = {
   LayoutDashboard,
+  Building2,
+  Users,
+  FolderKanban,
   LogIn,
   Menu,
   X,
